@@ -330,7 +330,7 @@
     }
 
     /* ============================================================
-       HERO — MAIN IMAGE (NOW A GALLERY)
+       HERO POSTER & GALLERY
        ============================================================ */
     .hero-main-image {
       position: relative;
@@ -344,6 +344,21 @@
     }
     @media (min-width: 768px) {
       .hero-main-image { padding: 0 60px; margin-top: 20px; }
+    }
+
+    /* Static Poster Image */
+    .main-poster-frame {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px -10px rgba(0,0,0,0.6), 0 0 0 3px var(--primary);
+      border: 4px solid #1E3A2F;
+      margin-bottom: 24px;
+    }
+    .main-poster-frame img {
+      width: 100%; height: auto; display: block;
     }
 
     /* Gallery Container */
@@ -368,7 +383,7 @@
     .photo-card {
       position: absolute;
       height: 92%;
-      aspect-ratio: 3 / 4; /* Adjusted for dress images */
+      aspect-ratio: 3 / 4;
       border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 20px 40px rgba(0,0,0,0.6);
@@ -1159,8 +1174,14 @@
         <img src="images/theme/top-decoration.webp" alt="" />
       </div>
 
-      <!-- ============ HERO GALLERY (REPLACED POSTER) ============ -->
+      <!-- ============ HERO SECTION (POSTER + GALLERY) ============ -->
       <div class="hero-main-image">
+        <!-- 1. Main Poster Image -->
+        <div class="main-poster-frame">
+          <img src="images/main.jpeg" alt="Silent Night Gala Poster" />
+        </div>
+
+        <!-- 2. Auto-Swiping Gallery -->
         <div class="gallery-carousel">
           <button class="gallery-nav prev" id="gallery-prev" aria-label="Previous photo">‹</button>
           <div class="gallery-stage" id="gallery-stage"></div>
@@ -1168,6 +1189,7 @@
         </div>
         <div class="gallery-dots" id="gallery-dots"></div>
       </div>
+      
       <div class="hero-main-caption">
         Silent Night <span class="amp">✦</span> Gala
       </div>
@@ -1260,7 +1282,7 @@
       <section class="section dress-code">
         <h2 class="section-title">Dress Code</h2>
         <p>Black Tie &amp; Evening Gowns</p>
-        <p style="font-size:13px; opacity:0.7;">Men in suits · Women in long dresses · Any colour</p>
+        <p style="font-size:13px; opacity:0.7;">Men: Black Tie · Women: Evening Gowns</p>
         <div class="color-swatches">
           <div class="swatch" style="background:#1E3A2F" title="Pine"></div>
           <div class="swatch" style="background:#7A2E2E" title="Burgundy"></div>
@@ -1703,7 +1725,6 @@
 
   const seedWishes = [
     { name: 'First Love Church', date: '20/12/2026', text: 'Wishing everyone a blessed Silent Night Gala as we celebrate the birth of our Saviour! Merry Christmas, and we are excited to host you at our Thika Campus. See you there!' },
-    
   ];
 
   function escapeHtml(s) {
