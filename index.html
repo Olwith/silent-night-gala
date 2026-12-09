@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Silent Night Gala · First Love Church Thika</title>
-  <meta name="description" content="20th December 2026 · Silent Night Gala · First Love Church Thika. Black tie & evening gowns. Tickets KSH 1200. Gifts for every attendee." />
+  <title>Silent Night Gala · Bishop Papa Wachirah</title>
+  <meta name="description" content="20th December 2026 · Silent Night Gala · Bishop Papa Wachirah. Black tie & evening gowns. Tickets KSH 1200. Gifts for every attendee." />
   <meta name="theme-color" content="#1a2e2a" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -330,7 +330,7 @@
     }
 
     /* ============================================================
-       HERO — MAIN IMAGE
+       HERO — MAIN IMAGE (NOW A GALLERY)
        ============================================================ */
     .hero-main-image {
       position: relative;
@@ -340,51 +340,82 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      flex-direction: column;
     }
     @media (min-width: 768px) {
       .hero-main-image { padding: 0 60px; margin-top: 20px; }
     }
 
-    .hero-main-image .frame {
+    /* Gallery Container */
+    .gallery-carousel {
       position: relative;
-      width: 180px;
-      aspect-ratio: 3 / 4;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow:
-        0 15px 35px -10px rgba(0,0,0,0.6),
-        0 0 0 3px var(--primary),
-        0 0 20px rgba(201,168,76,0.3);
-      background: var(--bg);
-      border: 6px solid #1E3A2F;
-      transform: rotate(-2deg);
-      transition: transform 0.6s ease;
-    }
-    .hero-main-image .frame:hover { transform: rotate(0deg) scale(1.03); }
-
-    @media (min-width: 480px) {
-      .hero-main-image .frame {
-        width: 220px;
-        border-width: 7px;
-        border-radius: 16px;
-      }
+      height: 340px;
+      width: 100%;
+      max-width: 432px;
+      margin: 16px auto 0;
     }
     @media (min-width: 768px) {
-      .hero-main-image .frame {
-        width: 260px;
-        aspect-ratio: 4 / 5;
-        border-width: 8px;
-        border-radius: 18px;
-      }
+      .gallery-carousel { height: 520px; max-width: 600px; }
     }
-    @media (min-width: 1024px) {
-      .hero-main-image .frame { width: 300px; }
-    }
-
-    .hero-main-image .frame img {
+    .gallery-stage {
+      position: relative;
       width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
+      perspective: 1000px;
+      display: flex; align-items: center; justify-content: center;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .photo-card {
+      position: absolute;
+      height: 92%;
+      aspect-ratio: 3 / 4; /* Adjusted for dress images */
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      background: #1E3A2F;
+      transition: all 1.1s ease-in-out;
+      cursor: pointer;
+      border: 1px solid rgba(201,168,76,0.3);
+    }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-card.active {
+      box-shadow: 0 25px 50px rgba(0,0,0,0.8), 0 0 0 2px rgba(201,168,76,0.6);
+    }
+    .gallery-nav {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      z-index: 200;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: rgba(20,34,29,0.8);
+      color: var(--primary);
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: background 0.2s;
+    }
+    .gallery-nav:hover { background: var(--accent-pine); }
+    .gallery-nav.prev { left: 0; }
+    .gallery-nav.next { right: 0; }
+    @media (max-width: 767px) { .gallery-nav { display: none; } }
+
+    .gallery-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .gallery-dots .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.3);
+      transition: all 0.3s ease;
+    }
+    .gallery-dots .dot.active {
+      width: 20px;
+      border-radius: 3px;
+      background: var(--primary);
     }
 
     .hero-main-caption {
@@ -884,7 +915,7 @@
     }
 
     /* ============================================================
-       TICKET CARD
+       TICKET / PAYMENT CARD
        ============================================================ */
     .ticket-card {
       background: rgba(20,34,29,0.8);
@@ -908,6 +939,17 @@
       color: var(--text-muted);
       margin-top: 6px;
       line-height: 1.5;
+    }
+    .ticket-card .payment-info {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(201,168,76,0.3);
+      font-size: 14px;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    .ticket-card .payment-info strong {
+      color: var(--accent-gold-light);
     }
 
     /* ============================================================
@@ -1055,7 +1097,7 @@
         </div>
         <div class="cover-date">Sunday, 20th December 2026</div>
         <p class="cover-invite">
-          First Love Church Thika · <strong>6:00 PM</strong>
+          Bishop Papa Wachirah · <strong>6:00 PM</strong>
         </p>
         <button id="open-btn" class="open-btn">
           <span>Open Invitation</span> <span>✦</span>
@@ -1103,10 +1145,9 @@
     </button>
   </div>
 
-  <!-- Audio: Christmas instrumental (FIXED URL with %20 for space) -->
+  <!-- Audio: Fixed URL -->
   <audio id="wedding-music" loop preload="auto" playsinline crossorigin="anonymous">
-    <source src="https://raw.githubusercontent.com/Olwith/silent-night-gala/main/music/song1%20(1).mp3" type="audio/mpeg" />
-    <source src="https://raw.githubusercontent.com/Olwith/silent-night-gala/main/music/song1.mpeg" type="audio/mpeg" />
+    <source src="https://raw.githubusercontent.com/Olwith/silent-night-gala/main/music/song1.mp3" type="audio/mpeg" />
     Your browser does not support audio.
   </audio>
 
@@ -1117,12 +1158,14 @@
         <img src="images/theme/top-decoration.webp" alt="" />
       </div>
 
-      <!-- ============ HERO IMAGE ============ -->
+      <!-- ============ HERO GALLERY (REPLACED POSTER) ============ -->
       <div class="hero-main-image">
-        <div class="frame">
-          <!-- Using the provided gala poster image -->
-          <img src="images/main.jpeg" alt="Silent Night Gala poster" />
+        <div class="gallery-carousel">
+          <button class="gallery-nav prev" id="gallery-prev" aria-label="Previous photo">‹</button>
+          <div class="gallery-stage" id="gallery-stage"></div>
+          <button class="gallery-nav next" id="gallery-next" aria-label="Next photo">›</button>
         </div>
+        <div class="gallery-dots" id="gallery-dots"></div>
       </div>
       <div class="hero-main-caption">
         Silent Night <span class="amp">✦</span> Gala
@@ -1132,8 +1175,8 @@
       <section class="section wedding-details">
         <h2 class="section-title">A Christmas Gala</h2>
         <div class="couple-info">
-          <h3>First Love Church</h3>
-          <div class="role">Thika Campus</div>
+          <h3>Bishop Papa Wachirah</h3>
+          <div class="role">Host</div>
           <div class="amp-big">✦</div>
           <h3>Silent Night</h3>
           <div class="role">Gala Dinner</div>
@@ -1153,14 +1196,20 @@
         </div>
       </section>
 
-      <!-- TICKET / GIFT -->
+      <!-- TICKET / PAYMENT & GIFTS -->
       <section class="section reception-section">
-        <h2 class="section-title">Ticket & Gifts</h2>
+        <h2 class="section-title">Ticket & Payment</h2>
         <div class="ticket-card">
           <div class="price">KSH 1,200</div>
           <div class="perks">per person · Black‑tie & evening gowns</div>
           <div class="perks" style="margin-top:12px; color: var(--accent-gold-light); font-weight:500;">
             🎁 Every attendee receives a special gift!
+          </div>
+          <div class="payment-info">
+            <p>Send payment to:</p>
+            <p><strong>Elizabeth Syano</strong></p>
+            <p><strong>0714 031 716</strong></p>
+            <p>M-PESA Till: <strong>6913879</strong></p>
           </div>
         </div>
 
@@ -1267,6 +1316,13 @@
      ============================================================ */
   const GALA = {
     date: new Date('2026-12-20T18:00:00+03:00'),
+    photos: [
+      'images/dress1.jpeg',
+      'images/dress2.jpeg',
+      'images/dress3.jpeg',
+      'images/dress4.jpeg',
+      'images/dress5.jpeg',
+    ],
     schedule: [
       { time: '6:00 PM',  event: 'Arrival & Welcome Drinks' },
       { time: '6:30 PM',  event: 'Opening Prayer & Carols' },
@@ -1278,7 +1334,7 @@
       { time: '10:00 PM', event: 'Closing & Departure' },
     ],
     calendarEvent: {
-      title: 'Silent Night Gala — First Love Church Thika',
+      title: 'Silent Night Gala — Bishop Papa Wachirah',
       start: '20261220T150000Z', // 6:00 PM EAT = 15:00 UTC
       end:   '20261220T190000Z', // 10:00 PM EAT = 19:00 UTC
       location: 'First Love Church, Thika Campus',
@@ -1289,7 +1345,7 @@
     weddingDay: 20,
     firstDayOffset: 1, // December 2026: Dec 1 is Tuesday (Mon=0 → offset 1)
     daysInMonth: 31,
-    whatsappNumber: '254714031716', // Elizabeth Syano's number from poster
+    whatsappNumber: '254714031716', // Elizabeth Syano's number
     venue: {
       name: 'First Love Church, Thika Campus',
       address: 'Thika, Kenya',
@@ -1468,6 +1524,111 @@
   })();
 
   /* ============================================================
+     HERO GALLERY (AUTO-SWIPING)
+     ============================================================ */
+  const galleryStage = document.getElementById('gallery-stage');
+  const galleryDots = document.getElementById('gallery-dots');
+  let currentIndex = 0;
+
+  GALA.photos.forEach((src, i) => {
+    const card = document.createElement('div');
+    card.className = 'photo-card';
+    card.innerHTML = `<img src="${src}" alt="Dress code inspiration ${i + 1}" />`;
+    card.addEventListener('click', () => {
+      goTo(i);
+      restartGalleryAutoPlay();
+    });
+    galleryStage.appendChild(card);
+
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    galleryDots.appendChild(dot);
+  });
+  const cards = galleryStage.querySelectorAll('.photo-card');
+  const dots = galleryDots.querySelectorAll('.dot');
+
+  function layoutGallery() {
+    const total = cards.length;
+    cards.forEach((card, i) => {
+      let offset = i - currentIndex;
+      if (offset >  total / 2) offset -= total;
+      if (offset < -total / 2) offset += total;
+
+      let transform, opacity, zIndex;
+      if (offset === 0) {
+        transform = 'translateX(0%) translateZ(0px) rotateY(0deg) scale(1)';
+        opacity = 1; zIndex = 100;
+      } else if (offset === 1) {
+        transform = 'translateX(60%) translateZ(-150px) rotateY(45deg) scale(0.85)';
+        opacity = 0.75; zIndex = 99;
+      } else if (offset === 2) {
+        transform = 'translateX(120%) translateZ(-300px) rotateY(90deg) scale(0.7)';
+        opacity = 0.5; zIndex = 98;
+      } else if (offset === -1) {
+        transform = 'translateX(-60%) translateZ(-150px) rotateY(-45deg) scale(0.85)';
+        opacity = 0.75; zIndex = 99;
+      } else if (offset === -2) {
+        transform = 'translateX(-120%) translateZ(-300px) rotateY(-90deg) scale(0.7)';
+        opacity = 0.5; zIndex = 98;
+      } else {
+        transform = `translateX(${offset * 60}%) translateZ(-600px) rotateY(${offset * 45}deg) scale(0.7)`;
+        opacity = 0; zIndex = 50;
+      }
+      card.style.transform = transform;
+      card.style.opacity = opacity;
+      card.style.zIndex = zIndex;
+      card.classList.toggle('active', offset === 0);
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+  }
+
+  function goTo(index) {
+    currentIndex = (index + cards.length) % cards.length;
+    layoutGallery();
+  }
+
+  document.getElementById('gallery-prev').addEventListener('click', () => {
+    goTo(currentIndex - 1);
+    restartGalleryAutoPlay();
+  });
+  document.getElementById('gallery-next').addEventListener('click', () => {
+    goTo(currentIndex + 1);
+    restartGalleryAutoPlay();
+  });
+
+  let touchStartX = 0;
+  galleryStage.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX, { passive: true });
+  galleryStage.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) {
+      goTo(currentIndex + (dx < 0 ? 1 : -1));
+      restartGalleryAutoPlay();
+    }
+  });
+
+  let galleryAutoTimer = null;
+  const GALLERY_INTERVAL = 3000; // 3 seconds
+
+  function startGalleryAutoPlay() {
+    clearInterval(galleryAutoTimer);
+    galleryAutoTimer = setInterval(() => {
+      goTo(currentIndex + 1);
+    }, GALLERY_INTERVAL);
+  }
+  function restartGalleryAutoPlay() {
+    clearInterval(galleryAutoTimer);
+    startGalleryAutoPlay();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearInterval(galleryAutoTimer);
+    else if (mainContent && !mainContent.classList.contains('hidden')) startGalleryAutoPlay();
+  });
+
+  layoutGallery();
+  startGalleryAutoPlay();
+
+  /* ============================================================
      MUSIC
      ============================================================ */
   const audio       = document.getElementById('wedding-music');
@@ -1540,7 +1701,7 @@
   const wishesList = document.getElementById('wishes-list');
 
   const seedWishes = [
-    { name: 'Elizabeth Syano', date: '20/12/2026', text: 'Wishing everyone a blessed Silent Night Gala. Come celebrate the birth of our Saviour!' },
+    { name: 'Lady Pastor Arlette Wachira', date: '20/12/2026', text: 'Wishing everyone a blessed Silent Night Gala. Come celebrate the birth of our Saviour!' },
     { name: 'First Love Church', date: '20/12/2026', text: 'Merry Christmas! We are excited to host you at our Thika Campus. See you there!' },
   ];
 
