@@ -1145,9 +1145,10 @@
     </button>
   </div>
 
-  <!-- Audio: Fixed URL -->
+  <!-- Audio: CORRECTED URL (space encoded as %20) with fallback -->
   <audio id="wedding-music" loop preload="auto" playsinline crossorigin="anonymous">
-    <source src="https://raw.githubusercontent.com/Olwith/silent-night-gala/main/music/song1.mp3" type="audio/mpeg" />
+    <source src="https://raw.githubusercontent.com/Olwith/silent-night-gala/main/music/song1%20(1).mp3" type="audio/mpeg" />
+    <source src="https://raw.githubusercontent.com/Olwith/silent-night-gala/main/music/song1.mpeg" type="audio/mpeg" />
     Your browser does not support audio.
   </audio>
 
@@ -1702,7 +1703,7 @@
 
   const seedWishes = [
     { name: 'Lady Pastor Arlette Wachira', date: '20/12/2026', text: 'Wishing everyone a blessed Silent Night Gala. Come celebrate the birth of our Saviour!' },
-    { name: 'First Love Church', date: '20/12/2026', text: 'Merry Christmas! We are excited to host you at our Thika Campus. See you there!' },
+    { name: 'Bishop Papa Wachira', date: '20/12/2026', text: 'Merry Christmas! We are excited to host you at our Thika Campus. See you there!' },
   ];
 
   function escapeHtml(s) {
