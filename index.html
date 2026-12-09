@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silent Night Gala · First Love Church Thika</title>
+  <meta name="description" content="20th December 2026 · Silent Night Gala · First Love Church Thika. Black tie & evening gowns. Tickets KSH 1200. Gifts for every attendee." />
+  <meta name="theme-color" content="#1a2e2a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=The+Nautigal:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       ROOT — CHRISTMAS GALA THEME
+       ============================================================ */
+    :root {
+      --primary: #C9A84C;         /* gold */
+      --primary-dark: #A8872E;
+      --primary-deeper: #7A5F1A;
+      --accent-pine: #1E3A2F;
+      --accent-emerald: #2A5A4A;
+      --accent-burgundy: #7A2E2E;
+      --accent-ivory: #F5F0E6;
+      --accent-gold-light: #E8D5A3;
+      --bg: #0E1A16;
+      --bg-card: #14221D;
+      --text-dark: #F5F0E6;
+      --text-muted: #B8AFA0;
+      --font-serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+      --font-body: 'Lora', Georgia, serif;
+      --font-script: 'The Nautigal', cursive;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    /* ============================================================
+       SCROLL CONTROLS
+       ============================================================ */
+    .scroll-controls {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 40;
+      display: flex;
+      gap: 8px;
+    }
+    .scroll-btn {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.5);
+      background: rgba(20,34,29,0.9);
+      color: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s ease, background 0.2s ease;
+    }
+    .scroll-btn:hover { transform: scale(1.1); background: var(--accent-pine); }
+    .scroll-btn:active { transform: scale(0.95); }
+    .scroll-btn svg { width: 20px; height: 20px; }
+    .scroll-btn.playing {
+      background: var(--primary);
+      color: #0E1A16;
+      border-color: var(--primary);
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #C9A84C, #E8D5A3, #7A2E2E, #C9A84C);
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* ============================================================
+       MUSIC TAP PROMPT
+       ============================================================ */
+    .music-prompt {
+      position: fixed;
+      bottom: 90px;
+      right: 24px;
+      z-index: 41;
+      background: var(--primary);
+      color: #0E1A16;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(201,168,76,0.4);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: promptBounce 1.6s ease-in-out infinite;
+    }
+    @keyframes promptBounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+
+    /* ============================================================
+       COVER SCREEN
+       ============================================================ */
+    .cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, #1E3A2F 0%, #0E1A16 70%);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .cover-screen.fade-out {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+    .cover-card-wrapper {
+      position: relative;
+      width: 320px;
+      padding: 0 16px;
+    }
+    @media (min-width: 640px) { .cover-card-wrapper { width: 400px; } }
+    @media (min-width: 768px) { .cover-card-wrapper { width: 480px; } }
+
+    .seal-heart {
+      position: absolute;
+      top: -24px; left: 50%;
+      transform: translateX(-50%);
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #E8D5A3, #C9A84C, #7A5F1A);
+      display: flex; align-items: center; justify-content: center;
+      color: #0E1A16; font-size: 26px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      z-index: 3;
+      cursor: pointer;
+      animation: sealPulse 2s ease-in-out infinite;
+    }
+    @keyframes sealPulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50%      { transform: translateX(-50%) scale(1.08); }
+    }
+
+    .cover-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #1A2E26, #14221D);
+      border: 1px solid rgba(201,168,76,0.3);
+      box-shadow:
+        0 25px 60px -12px rgba(0,0,0,0.7),
+        0 8px 24px rgba(0,0,0,0.5),
+        0 0 60px rgba(201,168,76,0.15);
+      transition: transform 0.3s ease;
+    }
+    .cover-card:hover { transform: scale(1.01); }
+
+    .cover-bg-decoration {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/theme.png');
+      background-position: bottom center;
+      background-repeat: no-repeat;
+      background-size: 100% auto;
+      opacity: 0.15;
+      pointer-events: none;
+      filter: sepia(1) hue-rotate(10deg);
+    }
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 64px 32px 40px;
+    }
+    .cover-names {
+      font-family: var(--font-serif);
+      color: var(--accent-gold-light);
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .cover-names span { display: block; font-size: 2.5rem; font-weight: 600; }
+    .cover-names .amp {
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-family: var(--font-serif);
+      margin: 6px 0;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin: 16px 0;
+    }
+    .divider .line {
+      width: 48px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--primary));
+    }
+    .divider .line:last-child {
+      background: linear-gradient(to left, transparent, var(--primary));
+    }
+    .divider .ornament { color: var(--primary); opacity: 0.9; font-size: 1.1rem; }
+    .cover-date {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+    }
+    .cover-invite {
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+    .cover-invite strong {
+      color: var(--accent-gold-light);
+      font-style: normal;
+      font-weight: 500;
+    }
+    .open-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 40px;
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--accent-gold-light);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(201,168,76,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .open-btn:hover {
+      transform: scale(1.05);
+      background: rgba(201,168,76,0.12);
+      box-shadow: 0 10px 30px rgba(201,168,76,0.3);
+    }
+    .open-btn:active { transform: scale(0.95); }
+    .open-btn .shine {
+      position: absolute;
+      top: 0; left: -30%;
+      width: 30%; height: 100%;
+      background: linear-gradient(to right, transparent, rgba(232,213,163,0.4), transparent);
+      animation: shine 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shine {
+      0%   { left: -30%; }
+      50%  { left: 100%; }
+      100% { left: 100%; }
+    }
+
+    /* ============================================================
+       MAIN INVITATION
+       ============================================================ */
+    .main-content {
+      position: relative;
+      min-height: 100vh;
+      background: var(--bg);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .invitation-wrapper {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      overflow-x: clip;
+      min-height: 100vh;
+    }
+    .invitation-card {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-card);
+      background-image: radial-gradient(circle at 20% 10%, rgba(42,90,74,0.3), transparent 50%),
+                        radial-gradient(circle at 80% 90%, rgba(122,46,46,0.2), transparent 50%),
+                        url('images/theme.jpg');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+      color: var(--text-dark);
+      font-family: var(--font-serif);
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);
+    }
+    @media (min-width: 768px) {
+      .invitation-card {
+        max-width: 900px;
+        border: 1px solid rgba(201,168,76,0.25);
+        border-radius: 4px;
+      }
+    }
+
+    .top-decoration {
+      position: relative;
+      width: 100%;
+      z-index: 10;
+    }
+    .top-decoration img {
+      width: 100%; height: auto; display: block; opacity: 0.9;
+      filter: brightness(0.9) sepia(0.2);
+    }
+
+    /* ============================================================
+       HERO — MAIN IMAGE
+       ============================================================ */
+    .hero-main-image {
+      position: relative;
+      z-index: 15;
+      padding: 0 24px;
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .hero-main-image { padding: 0 60px; margin-top: 20px; }
+    }
+
+    .hero-main-image .frame {
+      position: relative;
+      width: 180px;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow:
+        0 15px 35px -10px rgba(0,0,0,0.6),
+        0 0 0 3px var(--primary),
+        0 0 20px rgba(201,168,76,0.3);
+      background: var(--bg);
+      border: 6px solid #1E3A2F;
+      transform: rotate(-2deg);
+      transition: transform 0.6s ease;
+    }
+    .hero-main-image .frame:hover { transform: rotate(0deg) scale(1.03); }
+
+    @media (min-width: 480px) {
+      .hero-main-image .frame {
+        width: 220px;
+        border-width: 7px;
+        border-radius: 16px;
+      }
+    }
+    @media (min-width: 768px) {
+      .hero-main-image .frame {
+        width: 260px;
+        aspect-ratio: 4 / 5;
+        border-width: 8px;
+        border-radius: 18px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .hero-main-image .frame { width: 300px; }
+    }
+
+    .hero-main-image .frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-main-caption {
+      text-align: center;
+      margin-top: 16px;
+      font-family: var(--font-script);
+      font-size: 36px;
+      line-height: 1;
+      color: var(--accent-gold-light);
+      letter-spacing: 0.02em;
+      z-index: 15;
+      position: relative;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    @media (min-width: 768px) {
+      .hero-main-caption { font-size: 52px; margin-top: 20px; }
+    }
+    .hero-main-caption .amp {
+      color: var(--primary);
+      font-family: var(--font-serif);
+      font-size: 0.7em;
+      vertical-align: middle;
+      margin: 0 10px;
+    }
+
+    /* ============================================================
+       SECTIONS
+       ============================================================ */
+    .section {
+      position: relative;
+      z-index: 10;
+      padding: 24px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    @media (min-width: 768px) { .section { padding: 40px 40px 64px; } }
+
+    .section-title {
+      text-transform: uppercase;
+      font-weight: 400;
+      font-size: 20px;
+      letter-spacing: 0.15em;
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-family: var(--font-serif);
+    }
+    @media (min-width: 768px) { .section-title { font-size: 26px; } }
+
+    /* ============================================================
+       COUPLE / HEADLINERS
+       ============================================================ */
+    .couple-info {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .couple-info h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 42px;
+      color: var(--accent-gold-light);
+      line-height: 1.2;
+    }
+    @media (min-width: 768px) { .couple-info h3 { font-size: 48px; } }
+    .couple-info .role {
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .couple-info .amp-big {
+      font-size: 45px;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    /* ============================================================
+       CEREMONY / EVENT INFO
+       ============================================================ */
+    .ceremony-info {
+      text-align: center;
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+    @media (min-width: 768px) { .ceremony-info { font-size: 18px; } }
+    .ceremony-info .time {
+      font-size: 20px;
+      margin: 4px 0;
+      color: var(--accent-gold-light);
+      letter-spacing: 0.1em;
+    }
+    @media (min-width: 768px) { .ceremony-info .time { font-size: 30px; } }
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--accent-gold-light);
+    }
+    .date-row span:not(.day) { font-size: 12px; letter-spacing: 0.1em; color: var(--text-muted); }
+    @media (min-width: 768px) {
+      .date-row span:not(.day) { font-size: 16px; }
+    }
+    .date-row .day { font-size: 30px; color: var(--accent-gold-light); }
+    @media (min-width: 768px) {
+      .date-row .day { font-size: 40px; }
+    }
+    .ceremony-info .year { font-size: 18px; color: var(--text-muted); }
+    @media (min-width: 768px) {
+      .ceremony-info .year { font-size: 24px; }
+    }
+
+    /* ============================================================
+       COUNTDOWN
+       ============================================================ */
+    .countdown-box { text-align: center; margin-top: 16px; }
+    .countdown-box h2 {
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .countdown {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (min-width: 768px) {
+      .countdown { font-size: 18px; }
+    }
+
+    /* ============================================================
+       CALENDAR
+       ============================================================ */
+    .mini-calendar {
+      width: 280px;
+      max-width: 100%;
+      margin: 16px auto 0;
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 8px;
+      overflow: hidden;
+      color: var(--text-dark);
+      background: rgba(20,34,29,0.6);
+    }
+    @media (min-width: 768px) { .mini-calendar { width: 310px; } }
+    .cal-header {
+      text-align: center;
+      padding: 10px 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    @media (min-width: 768px) { .cal-header { font-size: 14px; } }
+    .cal-days-header {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-bottom: 2px solid var(--primary-dark);
+    }
+    .cal-days-header span {
+      text-align: center;
+      padding: 6px 0;
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.7;
+      color: var(--text-muted);
+    }
+    @media (min-width: 768px) { .cal-days-header span { font-size: 11px; } }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      padding: 8px 4px;
+      row-gap: 2px;
+    }
+    .cal-cell {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    @media (min-width: 768px) {
+      .cal-cell { height: 34px; font-size: 13px; }
+    }
+    .cal-cell.highlighted { position: relative; }
+    .cal-cell.highlighted svg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+    }
+    .cal-cell.highlighted span {
+      position: relative;
+      z-index: 1;
+      color: #0E1A16;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    @media (min-width: 768px) {
+      .cal-cell.highlighted span { font-size: 12px; }
+    }
+
+    .calendar-link {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      letter-spacing: 0.08em;
+    }
+    .calendar-link:hover { opacity: 0.7; }
+
+    /* ============================================================
+       CONFIRM
+       ============================================================ */
+    .confirm-attendance {
+      display: flex;
+      justify-content: center;
+      padding: 8px 24px 24px;
+      position: relative;
+      z-index: 10;
+    }
+    .confirm-btn {
+      background: transparent;
+      color: var(--accent-gold-light);
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      padding: 12px 32px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(201,168,76,0.15);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .confirm-btn:hover { transform: scale(1.03); background: rgba(201,168,76,0.1); }
+
+    /* ============================================================
+       VENUE
+       ============================================================ */
+    .venue-name {
+      text-align: center;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--text-dark);
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      max-width: 500px;
+      width: 100%;
+    }
+    @media (min-width: 768px) { .venue-name { font-size: 16px; } }
+    .map-iframe {
+      height: 280px;
+      width: 100%;
+      max-width: 340px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      overflow: hidden;
+      filter: grayscale(0.5) contrast(1.1);
+    }
+    @media (min-width: 768px) {
+      .map-iframe { height: 380px; max-width: 560px; }
+    }
+    .directions-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 8px 20px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+      letter-spacing: 0.05em;
+    }
+    .directions-link:hover { transform: scale(1.03); }
+
+    /* ============================================================
+       DRESS CODE
+       ============================================================ */
+    .dress-code p {
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.85;
+      color: var(--text-muted);
+      white-space: pre-line;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 768px) { .dress-code p { font-size: 16px; } }
+    .color-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 8px;
+      max-width: 340px;
+    }
+    .swatch {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      border: 2px solid rgba(201,168,76,0.5);
+    }
+    @media (min-width: 768px) {
+      .swatch { width: 48px; height: 48px; }
+    }
+
+    /* ============================================================
+       SCHEDULE
+       ============================================================ */
+    .schedule {
+      list-style: none;
+      max-width: 460px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 16px 1fr;
+      gap: 32px 24px;
+      align-items: center;
+    }
+    .schedule-item { display: contents; }
+    .schedule-time {
+      text-align: right;
+      color: var(--primary);
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+    }
+    @media (min-width: 768px) { .schedule-time { font-size: 17px; } }
+    .schedule-dot {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: stretch;
+    }
+    .schedule-dot::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -32px; bottom: -32px;
+      width: 1px;
+      background: rgba(201,168,76,0.4);
+    }
+    .schedule-item:first-child .schedule-dot::before { top: 50%; }
+    .schedule-item:last-child  .schedule-dot::before { bottom: 50%; }
+    .schedule-dot .dot {
+      position: relative;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 2px rgba(201,168,76,0.3);
+    }
+    .schedule-event {
+      text-align: left;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--accent-gold-light);
+      line-height: 1.3;
+    }
+    @media (min-width: 768px) { .schedule-event { font-size: 19px; } }
+
+    /* ============================================================
+       GUESTBOOK
+       ============================================================ */
+    .guestbook-section { padding: 40px 24px 32px; }
+    @media (min-width: 768px) {
+      .guestbook-section { padding: 48px 40px 40px; }
+    }
+    .guestbook-form {
+      width: 100%;
+      max-width: 600px;
+      margin: 16px auto 0;
+    }
+    .form-card {
+      border: 1px solid rgba(201,168,76,0.35);
+      background: rgba(20,34,29,0.7);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-card input,
+    .form-card textarea {
+      width: 100%;
+      border: 1px solid rgba(201,168,76,0.3);
+      background: rgba(14,26,22,0.8);
+      color: var(--text-dark);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      outline: none;
+    }
+    .form-card input::placeholder,
+    .form-card textarea::placeholder {
+      color: rgba(184,175,160,0.6);
+    }
+    .form-card textarea { resize: none; }
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+    .send-btn {
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(201,168,76,0.15);
+      transition: transform 0.2s ease, background 0.2s ease;
+      font-family: var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+    }
+    .send-btn:hover { transform: scale(1.05); background: rgba(201,168,76,0.1); }
+    .send-btn::after {
+      content: '→ WhatsApp';
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .wishes-list {
+      margin: 32px auto 0;
+      max-width: 600px;
+      max-height: 500px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 8px;
+      width: 100%;
+    }
+    .wish-card {
+      border: 1px solid rgba(201,168,76,0.2);
+      background: rgba(20,34,29,0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .wish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .wish-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+    }
+    .wish-date {
+      font-size: 10px;
+      opacity: 0.7;
+      color: var(--text-muted);
+    }
+    .wish-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-dark);
+    }
+    @media (min-width: 640px) {
+      .wish-text { font-size: 14px; }
+    }
+
+    /* ============================================================
+       TICKET CARD
+       ============================================================ */
+    .ticket-card {
+      background: rgba(20,34,29,0.8);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 12px;
+      padding: 18px 28px;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .ticket-card .price {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      color: var(--accent-gold-light);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .ticket-card .perks {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 24px 24px 80px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    @media (min-width: 768px) {
+      .footer { font-size: 18px; padding: 40px 40px 96px; }
+    }
+
+    /* ============================================================
+       MUSIC
+       ============================================================ */
+    .music-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 40;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.5);
+      background: rgba(20,34,29,0.9);
+      color: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, background 0.2s ease;
+    }
+    .music-btn:hover { transform: scale(1.1); background: var(--accent-pine); }
+    .music-btn:active { transform: scale(0.95); }
+    .music-btn svg { width: 20px; height: 20px; }
+    .music-btn.playing {
+      background: var(--primary);
+      color: #0E1A16;
+      border-color: var(--primary);
+    }
+    .music-btn.playing::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      animation: musicPulse 2s ease-out infinite;
+    }
+    @keyframes musicPulse {
+      0%   { transform: scale(1);   opacity: 0.8; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    /* ============================================================
+       PETALS / SNOW
+       ============================================================ */
+    .petals-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+    .petals-layer.fixed-petals { position: fixed; }
+    .petal-particle {
+      position: absolute;
+      top: -30px;
+      opacity: 0.7;
+      user-select: none;
+      animation-name: fallPetal;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform;
+    }
+    @keyframes fallPetal {
+      0%   { transform: translate(0, -30px) rotate(0deg); }
+      100% { transform: translate(var(--sway, 0px), 110vh) rotate(360deg); }
+    }
+
+    /* ============================================================
+       BG DECOR
+       ============================================================ */
+    .bg-decoration {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: url('images/theme.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center top;
+      height: 400px;
+      filter: sepia(1) hue-rotate(10deg);
+    }
+    .bg-decoration:last-child {
+      background-image: url('images/Floral arch.jpg');
+      background-position: bottom center;
+      height: 250px;
+    }
+
+    /* ============================================================
+       THEME OVERRIDES
+       ============================================================ */
+    .cover-names span:first-child { font-size: 2.6rem; }
+    .cover-names span:last-child  { font-size: 2.2rem; }
+    @media (min-width: 640px) {
+      .cover-names span:first-child { font-size: 3rem; }
+      .cover-names span:last-child  { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<!-- ============================================================
+     COVER
+     ============================================================ -->
+<div id="cover-screen" class="cover-screen">
+  <div class="petals-layer" id="petals-cover"></div>
+
+  <div class="cover-card-wrapper">
+    <div class="seal-heart" id="seal">✦</div>
+
+    <div class="cover-card">
+      <div class="cover-bg-decoration"></div>
+      <div class="cover-content">
+        <h1 class="cover-names">
+          <span>SILENT NIGHT</span>
+          <span class="amp">✦</span>
+          <span>GALA</span>
+        </h1>
+        <div class="divider">
+          <span class="line"></span>
+          <span class="ornament">❄</span>
+          <span class="line"></span>
+        </div>
+        <div class="cover-date">Sunday, 20th December 2026</div>
+        <p class="cover-invite">
+          First Love Church Thika · <strong>6:00 PM</strong>
+        </p>
+        <button id="open-btn" class="open-btn">
+          <span>Open Invitation</span> <span>✦</span>
+          <span class="shine"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN INVITATION
+     ============================================================ -->
+<div id="main-content" class="main-content hidden">
+  <div class="petals-layer fixed-petals" id="petals-main"></div>
+
+  <!-- Music button -->
+  <button id="music-btn" class="music-btn" title="Play Christmas Music" aria-label="Toggle background music">
+    <svg class="music-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+      <line x1="22" x2="16" y1="9" y2="15"/>
+      <line x1="16" x2="22" y1="9" y2="15"/>
+    </svg>
+    <svg class="music-icon-on hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+      <polygon points="15 9 20 12 15 15"/>
+    </svg>
+  </button>
+
+  <!-- Tap-to-play prompt -->
+  <button id="music-prompt" class="music-prompt hidden">
+    🎵 Tap to play music
+  </button>
+
+  <!-- Scroll controls -->
+  <div class="scroll-controls">
+    <button id="autoscroll-btn" class="scroll-btn" title="Toggle auto-scroll" aria-label="Toggle auto-scroll">
+      <svg class="scroll-icon-play" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5 3 19 12 5 21 5 3"/>
+      </svg>
+      <svg class="scroll-icon-pause hidden" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="6" y="4" width="4" height="16"/>
+        <rect x="14" y="4" width="4" height="16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Audio: Christmas instrumental -->
+  <audio id="wedding-music" loop preload="auto" playsinline crossorigin="anonymous">
+    <source src="https://raw.githubusercontent.com/Olwith/silent-night-gala/main/music/song1.mp3" type="audio/mpeg" />
+    Your browser does not support audio.
+  </audio>
+
+  <div class="invitation-wrapper">
+    <div class="invitation-card">
+
+      <div class="top-decoration">
+        <img src="images/theme/top-decoration.webp" alt="" />
+      </div>
+
+      <!-- ============ HERO IMAGE ============ -->
+      <div class="hero-main-image">
+        <div class="frame">
+          <!-- Using the provided gala poster image -->
+          <img src="images/main.jpeg" alt="Silent Night Gala poster" />
+        </div>
+      </div>
+      <div class="hero-main-caption">
+        Silent Night <span class="amp">✦</span> Gala
+      </div>
+
+      <!-- EVENT / HEADLINERS -->
+      <section class="section wedding-details">
+        <h2 class="section-title">A Christmas Gala</h2>
+        <div class="couple-info">
+          <h3>First Love Church</h3>
+          <div class="role">Thika Campus</div>
+          <div class="amp-big">✦</div>
+          <h3>Silent Night</h3>
+          <div class="role">Gala Dinner</div>
+        </div>
+        <div class="ceremony-info">
+          <div>“For unto us a child is born, and to us a son is given…”</div>
+          <p style="font-size:13px; letter-spacing:0.1em; color:var(--text-muted);">Isaiah 9:6</p>
+          <div class="time">6:00 PM</div>
+          <div class="date-row">
+            <span>SUNDAY</span>
+            <span>|</span>
+            <span class="day">20</span>
+            <span>|</span>
+            <span>DECEMBER</span>
+          </div>
+          <div class="year">2026</div>
+        </div>
+      </section>
+
+      <!-- TICKET / GIFT -->
+      <section class="section reception-section">
+        <h2 class="section-title">Ticket & Gifts</h2>
+        <div class="ticket-card">
+          <div class="price">KSH 1,200</div>
+          <div class="perks">per person · Black‑tie & evening gowns</div>
+          <div class="perks" style="margin-top:12px; color: var(--accent-gold-light); font-weight:500;">
+            🎁 Every attendee receives a special gift!
+          </div>
+        </div>
+
+        <div class="countdown-box">
+          <h2>Countdown</h2>
+          <div id="countdown" class="countdown">0 Days : 0h : 0m : 0s</div>
+        </div>
+
+        <div class="mini-calendar">
+          <div class="cal-header">December 2026</div>
+          <div class="cal-days-header">
+            <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+
+        <a id="add-to-calendar" class="calendar-link" href="#" target="_blank" rel="noopener">Add to Calendar</a>
+      </section>
+
+      <!-- CONFIRM -->
+      <div class="confirm-attendance">
+        <button class="confirm-btn" id="rsvp-btn">CONFIRM ATTENDANCE</button>
+      </div>
+
+      <!-- VENUE -->
+      <section class="section venue-section">
+        <h3 class="section-title">Venue</h3>
+        <div class="venue-name">
+          First Love Church, Thika Campus<br/>Thika, Kenya
+        </div>
+        <iframe
+          class="map-iframe"
+          src="https://www.google.com/maps?q=First+Love+Church+Thika+Campus&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Gala venue map"
+        ></iframe>
+        <a class="directions-link"
+           href="https://www.google.com/maps/dir/?api=1&destination=First+Love+Church+Thika+Campus"
+           target="_blank"
+           rel="noopener">
+          📍 Get directions
+        </a>
+      </section>
+
+      <!-- DRESS CODE -->
+      <section class="section dress-code">
+        <h2 class="section-title">Dress Code</h2>
+        <p>Black Tie &amp; Evening Gowns</p>
+        <p style="font-size:13px; opacity:0.7;">Men in suits · Women in long dresses · Any colour</p>
+        <div class="color-swatches">
+          <div class="swatch" style="background:#1E3A2F" title="Pine"></div>
+          <div class="swatch" style="background:#7A2E2E" title="Burgundy"></div>
+          <div class="swatch" style="background:#C9A84C" title="Gold"></div>
+          <div class="swatch" style="background:#F5F0E6" title="Ivory"></div>
+          <div class="swatch" style="background:#2A5A4A" title="Emerald"></div>
+          <div class="swatch" style="background:#1A1A1A" title="Black"></div>
+          <div class="swatch" style="background:#4A1E1E" title="Deep Maroon"></div>
+          <div class="swatch" style="background:#B8AFA0" title="Champagne"></div>
+        </div>
+      </section>
+
+      <!-- SCHEDULE -->
+      <section class="section schedule-section">
+        <h2 class="section-title">Evening Schedule</h2>
+        <ol class="schedule" id="schedule"></ol>
+      </section>
+
+      <!-- GUESTBOOK -->
+      <section class="section guestbook-section">
+        <h2 class="section-title">Guestbook</h2>
+        <form id="guestbook-form" class="guestbook-form">
+          <div class="form-card">
+            <input type="text" name="name" placeholder="Enter your name*" required maxlength="500" />
+            <textarea name="wish" placeholder="Share your Christmas wishes*" rows="4" required maxlength="10000"></textarea>
+            <div class="form-actions">
+              <button type="submit" class="send-btn" id="send-wishes-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.9 11.9 0 0 0 12.02 0C5.47 0 .13 5.34.13 11.89c0 2.1.55 4.14 1.6 5.94L0 24l6.32-1.66a11.88 11.88 0 0 0 5.7 1.45h.01c6.55 0 11.88-5.34 11.88-11.89 0-3.18-1.24-6.16-3.39-8.42zM12.02 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.23-.38a9.86 9.86 0 0 1-1.51-5.24c0-5.45 4.43-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.2 5.07 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                </svg>
+                SEND WISHES
+              </button>
+            </div>
+          </div>
+        </form>
+        <div class="wishes-list" id="wishes-list"></div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>Come celebrate the true meaning of Christmas — gifts for every guest! ✦</p>
+      </footer>
+
+      <div class="bg-decoration" style="top:25%"></div>
+      <div class="bg-decoration" style="top:55%"></div>
+      <div class="bg-decoration" style="bottom:0; top:auto;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ============================================================
+     CONFIG — SILENT NIGHT GALA
+     ============================================================ */
+  const GALA = {
+    date: new Date('2026-12-20T18:00:00+03:00'),
+    schedule: [
+      { time: '6:00 PM',  event: 'Arrival & Welcome Drinks' },
+      { time: '6:30 PM',  event: 'Opening Prayer & Carols' },
+      { time: '7:00 PM',  event: 'Gala Dinner Served' },
+      { time: '7:45 PM',  event: 'Christmas Message' },
+      { time: '8:15 PM',  event: 'Special Performance' },
+      { time: '8:45 PM',  event: 'Gift Giving & Appreciation' },
+      { time: '9:15 PM',  event: 'Dessert & Fellowship' },
+      { time: '10:00 PM', event: 'Closing & Departure' },
+    ],
+    calendarEvent: {
+      title: 'Silent Night Gala — First Love Church Thika',
+      start: '20261220T150000Z', // 6:00 PM EAT = 15:00 UTC
+      end:   '20261220T190000Z', // 10:00 PM EAT = 19:00 UTC
+      location: 'First Love Church, Thika Campus',
+      details: 'Christmas Gala Dinner. Black tie & evening gowns. Tickets KSH 1,200. Gifts for every attendee!',
+    },
+    calendarYear: 2026,
+    calendarMonth: 12,
+    weddingDay: 20,
+    firstDayOffset: 1, // December 2026: Dec 1 is Tuesday (Mon=0 → offset 1)
+    daysInMonth: 31,
+    whatsappNumber: '254714031716', // Elizabeth Syano's number from poster
+    venue: {
+      name: 'First Love Church, Thika Campus',
+      address: 'Thika, Kenya',
+      query: 'First Love Church Thika Campus'
+    },
+  };
+
+  /* ============================================================
+     COVER → MAIN
+     ============================================================ */
+  const coverScreen = document.getElementById('cover-screen');
+  const mainContent = document.getElementById('main-content');
+  const openBtn = document.getElementById('open-btn');
+
+  openBtn.addEventListener('click', () => {
+    coverScreen.classList.add('fade-out');
+    mainContent.classList.remove('hidden');
+    requestAnimationFrame(() => { mainContent.style.opacity = '1'; });
+    startMusic();
+    startAutoScroll();
+    setTimeout(() => coverScreen.remove(), 800);
+  });
+  document.getElementById('seal').addEventListener('click', () => openBtn.click());
+
+  /* ============================================================
+     COUNTDOWN
+     ============================================================ */
+  const countdownEl = document.getElementById('countdown');
+  function updateCountdown() {
+    const diff = GALA.date.getTime() - Date.now();
+    if (diff <= 0) {
+      countdownEl.textContent = 'The Gala is here! ✦';
+      return;
+    }
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff / 3600000) % 24);
+    const mins  = Math.floor((diff / 60000) % 60);
+    const secs  = Math.floor((diff / 1000) % 60);
+    countdownEl.textContent = `${days} Days : ${hours}h : ${mins}m : ${secs}s`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ============================================================
+     AUTO-SCROLL
+     ============================================================ */
+  let autoScrollActive = false;
+  let autoScrollRAF = null;
+  const SCROLL_SPEED = 0.6;
+  const PAUSE_AT_END_MS = 4000;
+  const PAUSE_AT_TOP_MS = 2000;
+  let scrollDirection = 1;
+  let pauseUntil = 0;
+
+  function startAutoScroll() {
+    if (autoScrollActive) return;
+    autoScrollActive = true;
+    autoScrollBtn.classList.add('playing');
+    scrollIconPlay.classList.add('hidden');
+    scrollIconPause.classList.remove('hidden');
+    autoScrollLoop();
+  }
+
+  function stopAutoScroll() {
+    autoScrollActive = false;
+    if (autoScrollRAF) cancelAnimationFrame(autoScrollRAF);
+    autoScrollRAF = null;
+    autoScrollBtn.classList.remove('playing');
+    scrollIconPlay.classList.remove('hidden');
+    scrollIconPause.classList.add('hidden');
+  }
+
+  function autoScrollLoop() {
+    if (!autoScrollActive) return;
+    const now = performance.now();
+
+    if (now >= pauseUntil) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const current = window.scrollY;
+
+      if (scrollDirection === 1 && current >= maxScroll - 1) {
+        pauseUntil = now + PAUSE_AT_END_MS;
+        scrollDirection = -1;
+      } else if (scrollDirection === -1 && current <= 1) {
+        pauseUntil = now + PAUSE_AT_TOP_MS;
+        scrollDirection = 1;
+      } else {
+        window.scrollBy(0, SCROLL_SPEED * scrollDirection);
+      }
+    }
+    autoScrollRAF = requestAnimationFrame(autoScrollLoop);
+  }
+
+  const autoScrollBtn = document.getElementById('autoscroll-btn');
+  const scrollIconPlay = autoScrollBtn.querySelector('.scroll-icon-play');
+  const scrollIconPause = autoScrollBtn.querySelector('.scroll-icon-pause');
+
+  autoScrollBtn.addEventListener('click', () => {
+    if (autoScrollActive) stopAutoScroll();
+    else startAutoScroll();
+  });
+
+  let userInterruptTimer = null;
+  function userInterrupted() {
+    if (!autoScrollActive) return;
+    const wasActive = autoScrollActive;
+    stopAutoScroll();
+    clearTimeout(userInterruptTimer);
+    userInterruptTimer = setTimeout(() => {
+      if (wasActive && !autoScrollActive) startAutoScroll();
+    }, 6000);
+  }
+  ['wheel', 'touchstart', 'keydown'].forEach(evt =>
+    window.addEventListener(evt, userInterrupted, { passive: true })
+  );
+
+  const progressBar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }, { passive: true });
+
+  /* ============================================================
+     CALENDAR — December 2026
+     ============================================================ */
+  (function buildCalendar() {
+    const grid = document.getElementById('cal-grid');
+    const firstDayOffset = 1; // Dec 1 2026 is Tuesday → 1 empty cell (Monday)
+    const daysInMonth = 31;
+    const weddingDay = 20;
+
+    for (let i = 0; i < firstDayOffset; i++) {
+      grid.innerHTML += `<div class="cal-cell empty"></div>`;
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      if (d === weddingDay) {
+        grid.innerHTML += `
+          <div class="cal-cell highlighted">
+            <svg viewBox="0 0 24 22" fill="#C9A84C"><path d="M12 21C12 21 1.5 13.5 1.5 7.5C1.5 4.46 3.96 2 7 2C8.76 2 10.35 2.81 11.4 4.09L12 4.8L12.6 4.09C13.65 2.81 15.24 2 17 2C20.04 2 22.5 4.46 22.5 7.5C22.5 13.5 12 21 12 21Z"/></svg>
+            <span>${d}</span>
+          </div>`;
+      } else {
+        grid.innerHTML += `<div class="cal-cell">${d}</div>`;
+      }
+    }
+  })();
+
+  /* ============================================================
+     GOOGLE CALENDAR
+     ============================================================ */
+  (function () {
+    const ce = GALA.calendarEvent;
+    document.getElementById('add-to-calendar').href =
+      `https://www.google.com/calendar/render?action=TEMPLATE` +
+      `&text=${encodeURIComponent(ce.title)}` +
+      `&dates=${ce.start}/${ce.end}` +
+      `&ctz=Africa/Nairobi` +
+      `&details=${encodeURIComponent(ce.details)}` +
+      `&location=${encodeURIComponent(ce.location)}`;
+  })();
+
+  /* ============================================================
+     SCHEDULE
+     ============================================================ */
+  (function buildSchedule() {
+    const el = document.getElementById('schedule');
+    GALA.schedule.forEach(item => {
+      el.innerHTML += `
+        <li class="schedule-item">
+          <span class="schedule-time">${item.time}</span>
+          <span class="schedule-dot"><span class="dot"></span></span>
+          <span class="schedule-event">${item.event}</span>
+        </li>`;
+    });
+  })();
+
+  /* ============================================================
+     MUSIC
+     ============================================================ */
+  const audio       = document.getElementById('wedding-music');
+  const musicBtn    = document.getElementById('music-btn');
+  const musicPrompt = document.getElementById('music-prompt');
+  const iconOn      = musicBtn.querySelector('.music-icon-on');
+  const iconOff     = musicBtn.querySelector('.music-icon-off');
+
+  function setMusicUI(playing) {
+    if (playing) {
+      iconOn.classList.remove('hidden');
+      iconOff.classList.add('hidden');
+      musicBtn.classList.add('playing');
+      musicPrompt.classList.add('hidden');
+    } else {
+      iconOn.classList.add('hidden');
+      iconOff.classList.remove('hidden');
+      musicBtn.classList.remove('playing');
+    }
+  }
+
+  function startMusic() {
+    audio.volume = 1;
+    audio.muted  = false;
+
+    const playPromise = audio.play();
+
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => setMusicUI(true))
+        .catch(err => {
+          console.warn('Autoplay blocked — user must tap to start music:', err);
+          setMusicUI(false);
+          musicPrompt.classList.remove('hidden');
+        });
+    } else {
+      setTimeout(() => {
+        if (!audio.paused) setMusicUI(true);
+        else {
+          setMusicUI(false);
+          musicPrompt.classList.remove('hidden');
+        }
+      }, 250);
+    }
+  }
+
+  musicBtn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play().then(() => setMusicUI(true)).catch(() => {});
+    } else {
+      audio.pause();
+      setMusicUI(false);
+    }
+  });
+
+  musicPrompt.addEventListener('click', () => {
+    audio.play().then(() => setMusicUI(true)).catch(() => {});
+  });
+
+  audio.addEventListener('error', () => {
+    console.warn('Audio failed to load. Check the URL:', audio.currentSrc);
+    musicPrompt.classList.remove('hidden');
+    musicPrompt.textContent = '🎵 Music unavailable — tap to retry';
+  });
+
+  /* ============================================================
+     GUESTBOOK — wishes go to WhatsApp
+     ============================================================ */
+  const form = document.getElementById('guestbook-form');
+  const wishesList = document.getElementById('wishes-list');
+
+  const seedWishes = [
+    { name: 'Elizabeth Syano', date: '20/12/2026', text: 'Wishing everyone a blessed Silent Night Gala. Come celebrate the birth of our Saviour!' },
+    { name: 'First Love Church', date: '20/12/2026', text: 'Merry Christmas! We are excited to host you at our Thika Campus. See you there!' },
+  ];
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  function renderWishes() {
+    const stored = JSON.parse(localStorage.getItem('silent-night-gala-wishes') || '[]');
+    const all = [...seedWishes, ...stored];
+    wishesList.innerHTML = all.map(w => `
+      <div class="wish-card">
+        <div class="wish-header">
+          <span class="wish-name">${escapeHtml(w.name)}</span>
+          <span class="wish-date">${escapeHtml(w.date)}</span>
+        </div>
+        <p class="wish-text">${escapeHtml(w.text)}</p>
+      </div>
+    `).join('');
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = data.get('name').trim();
+    const text = data.get('wish').trim();
+    if (!name || !text) return;
+
+    const newWish = { name, text, date: new Date().toLocaleDateString() };
+    const stored = JSON.parse(localStorage.getItem('silent-night-gala-wishes') || '[]');
+    stored.push(newWish);
+    localStorage.setItem('silent-night-gala-wishes', JSON.stringify(stored));
+    renderWishes();
+    form.reset();
+
+    const message =
+      `💌 A Christmas wish for the Silent Night Gala\n\n` +
+      `From: ${name}\n\n` +
+      `${text}\n\n` +
+      `— Sent from the Silent Night Gala invitation`;
+
+    const whatsappURL =
+      `https://wa.me/${GALA.whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    const opened = window.open(whatsappURL, '_blank');
+    if (!opened) window.location.href = whatsappURL;
+  });
+
+  renderWishes();
+
+  /* ============================================================
+     RSVP
+     ============================================================ */
+  document.getElementById('rsvp-btn').addEventListener('click', () => {
+    const msg = encodeURIComponent(
+      "Hello! I would like to confirm my attendance at the Silent Night Gala on 20th December 2026 at First Love Church, Thika Campus. (Ticket: KSH 1,200 — gifts for every attendee!)"
+    );
+    window.open(`https://wa.me/${GALA.whatsappNumber}?text=${msg}`, '_blank');
+  });
+
+  /* ============================================================
+     FALLING SNOW (Christmas mood)
+     ============================================================ */
+  function spawnSnow(container, count = 16) {
+    if (!container) return;
+    const colors = ['#F5F0E6', '#E8D5A3', '#C9A84C', '#B8AFA0', '#FFFFFF'];
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'petal-particle';
+      flake.textContent = '❄';
+      const left = Math.random() * 100;
+      const size = 12 + Math.random() * 12;
+      const duration = 14 + Math.random() * 10;
+      const delay = -Math.random() * duration;
+      const sway = (Math.random() * 44 - 34).toFixed(0);
+      flake.style.cssText = `
+        left: ${left}%;
+        top: -30px;
+        font-size: ${size}px;
+        color: ${colors[Math.floor(Math.random() * colors.length)]};
+        animation-duration: ${duration}s;
+        animation-delay: ${delay}s;
+        --sway: ${sway}px;
+      `;
+      frag.appendChild(flake);
+    }
+    container.appendChild(frag);
+  }
+  spawnSnow(document.getElementById('petals-cover'), 20);
+  spawnSnow(document.getElementById('petals-main'), 16);
+</script>
+
+</body>
+</html>
